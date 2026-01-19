@@ -1,0 +1,30 @@
+{
+    "title": "Dataset to Actor",
+    "description": "Fetch items from a dataset and send all collected texts in one call to another Actor.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "datasetId": {
+            "title": "Dataset ID",
+            "type": "string",
+            "description": "Dataset containing the items to dispatch. Use 'default' for the attached local dataset.",
+            "default": "bBPKCTy1OvwxAQcpU",
+            "editor": "textfield"
+        },
+        "targetActorId": {
+            "title": "Target Actor ID",
+            "type": "string",
+            "description": "Full Actor ID to call with the collected texts.",
+            "default": "tri_angle/sentiment-analysis-online-tool",
+            "editor": "textfield"
+        },
+        "textFieldPath": {
+            "title": "Text field path",
+            "type": "string",
+            "description": "Dot-delimited path to the text value inside each dataset item (use empty to treat item as the text).",
+            "default": "text",
+            "editor": "textfield"
+        }
+    },
+    "required": ["datasetId", "targetActorId"]
+}
